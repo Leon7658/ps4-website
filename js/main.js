@@ -41,19 +41,19 @@ const DATA = {"reg":{"OLS":{"unjust":[{"col":1,"coef":0.118,"se":0.018,"n":2438,
   nav.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', () => {
     nav.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false');
   }));
-  const links = [...nav.querySelectorAll('a[href^="#"]')];
-  const sections = links.map((a) => document.querySelector(a.getAttribute('href')));
-  const spy = () => {
-    const y = window.scrollY + 120;
-    let current = -1;
-    sections.forEach((s, i) => { if (s && s.offsetTop <= y) current = i; });
-    links.forEach((a, i) => a.classList.toggle('active', i === current));
-  };
-  window.addEventListener('scroll', spy, { passive: true }); spy();
+  const page = document.body.dataset.page || 'home';
+  nav.querySelectorAll('a[data-page]').forEach((a) => {
+    const on = a.dataset.page === page;
+    a.classList.toggle('active', on);
+    if (on) a.setAttribute('aria-current', 'page');
+  });
 
   /* ---------------- 01 Figure 7 and Table 6 ---------------- */
-  (function fig7() {
+  if ($('fig7')) (function fig7() {
     const svg = $('fig7');
+    let hl = true;
+    const draw = () => {
+    clear(svg);
     const vals = [['1930s', 3.91], ['1940s', 3.66], ['1950s', 3.21], ['1960s', 2.87], ['1970s', 2.82], ['1980s', 2.45]];
     const L = 40, R = 450, T = 16, B = 220, ymax = 5;
     const y = (v) => B - (v / ymax) * (B - T);
@@ -64,14 +64,21 @@ const DATA = {"reg":{"OLS":{"unjust":[{"col":1,"coef":0.118,"se":0.018,"n":2438,
     const bw = (R - L) / vals.length;
     vals.forEach(([lab, v], i) => {
       const x = L + i * bw + bw * 0.18, w = bw * 0.64;
-      el(svg, 'rect', { x, y: y(v), width: w, height: B - y(v), rx: 2, class: i < 2 ? 'bar-hi' : 'bar' });
+      el(svg, 'rect', { x, y: y(v), width: w, height: B - y(v), rx: 2, class: hl && i < 2 ? 'bar-hi' : 'bar' });
       el(svg, 'text', { x: x + w / 2, y: y(v) - 6, 'text-anchor': 'middle', class: 'value' }, v.toFixed(2));
       el(svg, 'text', { x: x + w / 2, y: B + 16, 'text-anchor': 'middle' }, lab);
     });
-    el(svg, 'text', { x: (L + R) / 2, y: B + 36, 'text-anchor': 'middle' }, 'Birth decade (amber: decades containing the 1930–45 cohort)');
+    el(svg, 'text', { x: (L + R) / 2, y: B + 36, 'text-anchor': 'middle' }, hl ? 'Birth decade (amber: decades containing the 1930–45 cohort)' : 'Birth decade');
+    };
+    draw();
+    document.querySelectorAll('[data-hl]').forEach((b) => b.addEventListener('click', () => {
+      hl = b.dataset.hl === 'on';
+      document.querySelectorAll('[data-hl]').forEach((x) => x.setAttribute('aria-pressed', x === b));
+      draw();
+    }));
   })();
 
-  $('t6-body').innerHTML = DATA.t6.map((r) =>
+  if ($('t6-body')) $('t6-body').innerHTML = DATA.t6.map((r) =>
     `<tr><th scope="row">${r.label}</th><td class="num">${r.mean.toFixed(2)}</td><td class="num">${r.sd.toFixed(2)}</td><td class="num">${r.p.toFixed(2)}</td></tr>`).join('');
 
   /* ---------------- 03 Results explorer ---------------- */
@@ -82,6 +89,7 @@ const DATA = {"reg":{"OLS":{"unjust":[{"col":1,"coef":0.118,"se":0.018,"n":2438,
          '+ political spectrum, religion', '+ very proud German', '+ foreigners enrich culture', '+ Islam fits in']
   };
   const OUT = { unjust: 'Israel is unjust to Palestinians', policy: 'Israel\'s policy makes dislike of Jews understandable' };
+  if ($('coef-chart')) {
   const state = { model: 'OLS', outcome: 'unjust', col: 3 };
   const colSel = $('column');
 
@@ -142,9 +150,8 @@ const DATA = {"reg":{"OLS":{"unjust":[{"col":1,"coef":0.118,"se":0.018,"n":2438,
     let msg = `${state.model} · ${OUT[state.outcome]} · column ${state.col}. Coefficient ${match}.`;
     if (isIV) {
       msg += ` One more point of antisemitism causes ${f(r.coef, 2)} more points on the outcome, if the method's assumptions hold.`;
-      msg += r.F < 10 ? ` First-stage F = ${r.F.toFixed(1)}: below the rule of thumb of 10, so the instrument is weak.`
-        : r.F < 104.7 ? ` First-stage F = ${r.F.toFixed(1)}: above 10 but below 104.7, so the plausible range shown may be too narrow (see Section 04).`
-        : ` First-stage F = ${r.F.toFixed(1)}: strong instrument.`;
+      msg += r.F < 20 ? ` First-stage F = ${r.F.toFixed(1)} (not reported in the paper): the first stage is weak, so the usual confidence interval shown here is unreliable (see "Our check").`
+        : ` First-stage F = ${r.F.toFixed(1)}: without the "born before 1960" control, the first stage is much stronger.`;
     } else {
       msg += ` Among otherwise similar people, one more point of agreement that Jews have too much influence goes with ${f(r.coef, 2)} more points on the outcome. This is a link, not proof of cause.`;
     }
@@ -161,7 +168,10 @@ const DATA = {"reg":{"OLS":{"unjust":[{"col":1,"coef":0.118,"se":0.018,"n":2438,
   colSel.addEventListener('change', (e) => { state.col = +e.target.value; updateResults(); });
   fillColumns(); updateResults();
 
+  }
+
   /* ---------------- 04A Weak-IV robust inference ---------------- */
+  if ($('weak-chart')) {
   const weakSel = $('weak-col');
   weakSel.innerHTML = DATA.weak.map((w) => `<option value="${w.column}">(${w.column}) ${SPEC.IV[w.column - 1]}${w.column === 4 ? ' · main' : ''}</option>`).join('');
   weakSel.value = 4;
@@ -200,7 +210,10 @@ const DATA = {"reg":{"OLS":{"unjust":[{"col":1,"coef":0.118,"se":0.018,"n":2438,
   }
   weakSel.addEventListener('change', drawWeak); drawWeak();
 
+  }
+
   /* ---------------- 04B Plausibly exogenous slider ---------------- */
+  if ($('ext-chart')) {
   const OLS_BENCH = 0.144;   // Table 7, column 3 (comparable controls)
   const PE = DATA.pe.map(([delta, beta, se, lo, hi, arlo, arhi]) => ({ delta, beta, se, lo, hi, arlo, arhi }));
   const slider = $('delta');
@@ -227,6 +240,11 @@ const DATA = {"reg":{"OLS":{"unjust":[{"col":1,"coef":0.118,"se":0.018,"n":2438,
     el(svg, 'polyline', { points: PE.map((p) => `${x(p.delta)},${y(p.arhi)}`).join(' '), class: 'ar' });
     el(svg, 'line', { x1: L, x2: R, y1: y(OLS_BENCH), y2: y(OLS_BENCH), class: 'ref' });
     el(svg, 'text', { x: L + 6, y: y(OLS_BENCH) + 14, 'text-anchor': 'start' }, 'OLS = 0.144');
+    [[0.13, 'AR includes 0'], [0.27, 'IV = OLS']].forEach(([t, lab]) => {
+      el(svg, 'line', { x1: x(t), x2: x(t), y1: T, y2: B, class: 'thr' });
+      el(svg, 'text', { x: x(t) + 5, y: T + 11, 'text-anchor': 'start', class: 'thr-label' }, `δ = ${t.toFixed(2)}`);
+      el(svg, 'text', { x: x(t) + 5, y: T + 24, 'text-anchor': 'start', class: 'thr-label' }, lab);
+    });
     el(svg, 'polyline', { points: PE.map((p) => `${x(p.delta)},${y(p.beta)}`).join(' '), class: 'line' });
     el(svg, 'line', { x1: x(d.delta), x2: x(d.delta), y1: T, y2: B, class: 'cursor' });
     el(svg, 'circle', { cx: x(d.delta), cy: y(d.beta), r: 5.5, class: 'cursor-pt' });
@@ -257,26 +275,28 @@ const DATA = {"reg":{"OLS":{"unjust":[{"col":1,"coef":0.118,"se":0.018,"n":2438,
   document.querySelectorAll('[data-delta]').forEach((b) => b.addEventListener('click', () => { slider.value = b.dataset.delta; updateExt(); }));
   updateExt();
 
+  }
+
   /* ---------------- 05 Quiz ---------------- */
   const QUIZ = [
     { level: 'Foundations',
-      q: 'In Table 7, column 3, the OLS coefficient on "Jews have too much influence" is 0.144 (SE 0.019) for the outcome "Israel is unjust". Which interpretation is correct?',
-      opts: ['A one-point increase in antisemitic agreement causes a 14.4% increase in criticism of Israel.',
-             'Among otherwise similar respondents, one more point of agreement that Jews have too much influence goes with 0.144 more points of agreement that Israel is unjust (both 1–7 scales).',
-             'The coefficient is not statistically significant at the 5% level.',
-             '14.4% of the variation in views of Israel is explained by antisemitism.'],
+      q: 'The paper\'s main IV estimate (Table 10, column 4) is 0.85. Both "Jews have too much influence" and "Israel is unjust to take Palestinian land" are measured on a 1–7 agreement scale. Which reading is correct?',
+      opts: ['Antisemitism explains 85% of the criticism of Israel.',
+             'Holding gender, born before 1960, education, county and state fixed, one more point of agreement that Jews have too much influence causes 0.85 more points of agreement that Israel acts unjustly, if the IV assumptions hold.',
+             'Every respondent who becomes one point more antisemitic becomes exactly 0.85 points more critical of Israel.',
+             '0.85 is the correlation between the two statements.'],
       a: 1,
-      sol: ['Both variables are measured on 1–7 scales, so the coefficient is in points, not percent, and it is not an R². With t = 0.144 / 0.019 ≈ 7.6, it is highly significant.',
-            'The interpretation is a conditional association, not a causal effect: omitted variables (e.g. general hostility to out-groups) and measurement error can bias OLS in either direction. This is why the paper turns to IV.'] },
+      sol: ['Both variables are on 1–7 scales, so the coefficient is measured in scale points, not percent, and it is not a correlation. It is an average effect, and it is causal only if relevance and exogeneity hold. It equals the reduced form divided by the first stage: 0.330 / 0.388 ≈ 0.85.',
+            'In everyday terms: a one-standard-deviation increase in antisemitism (1.92 points) raises criticism of Israel by about 1.63 points, roughly one standard deviation of the outcome. The estimate applies to those whose antisemitism was shifted by the instrument, i.e. people born 1930–45, not necessarily to younger Germans.'] },
     { level: 'Application',
-      q: 'In the main IV specification (Table 10, column 4), the first-stage coefficient on "born 1930–45" is 0.388 and the reduced-form coefficient on "Israel unjust" is 0.330. What is the 2SLS estimate, and what does the robust first-stage F of 10.5 imply?',
-      opts: ['0.128; the instrument is strong because F > 10.',
-             '0.850; the instrument is strong because F > 10, so the usual ±1.96 interval is reliable.',
-             '0.850; F is above the old rule of thumb of 10, but far below 104.7, so the ±1.96 interval is too narrow and robust inference (tF or AR) should be used.',
-             '1.176; the first stage is irrelevant once controls are included.'],
+      q: 'The IV estimate (0.85) is about six times larger than the comparable OLS estimate (0.144). Which explanation is consistent with our replication report?',
+      opts: ['OLS must be wrong because it uses fewer controls than IV.',
+             'IV is always larger than OLS because IV removes all bias.',
+             'Under-reporting of antisemitism (measurement error) biases OLS towards zero, which could explain part of the gap. But explaining all of it would require about 83% of the variance in reported antisemitism to be noise, so other reasons are likely too.',
+             'The large gap shows that the instrument is strong.'],
       a: 2,
-      sol: ['With one instrument, β̂ = reduced form / first stage = 0.330 / 0.388 ≈ 0.85, which matches the paper.',
-            'Lee et al. (2022) show that the ±1.96 t-test has correct size only if F > 104.7. With F = 10.5 the tF critical value is 3.34, giving a 95% CI of [−0.28, 1.98], which includes zero. The Anderson–Rubin interval [0.33, 2.18] still excludes zero.'] },
+      sol: ['Classical measurement error in X attenuates OLS by the reliability ratio. For the whole gap, it would have to be about 0.144 / 0.85 ≈ 0.17, i.e. 83% of the variance would be noise, which is implausibly high. A weak instrument does not explain the gap either: in finite samples it biases 2SLS towards OLS, not away from it.',
+            'If the willingness to report antisemitic views differs between cohorts, the measurement error is correlated with the instrument, so IV does not remove it and the direction of the bias is unclear. Part of the gap may also reflect a larger effect among the oldest cohort rather than bias in OLS.'] },
     { level: 'Critical evaluation',
       q: 'A critic argues that people born 1930–45 lived through the founding of Israel and the post-war years, and that this could shape their views of Israel directly, not only through antisemitism. What does this mean for the IV estimate?',
       opts: ['Nothing: the exclusion restriction can be tested with the first-stage F.',
@@ -284,11 +304,11 @@ const DATA = {"reg":{"OLS":{"unjust":[{"col":1,"coef":0.118,"se":0.018,"n":2438,
              'It violates the exclusion restriction. If the direct effect δ is positive, the IV estimate is biased upwards; our sensitivity analysis shows that δ ≈ 0.13 is enough for the AR interval to include zero and δ ≈ 0.27 brings the estimate down to the OLS value.',
              'It only affects standard errors, not the point estimate.'],
       a: 2,
-      sol: ['The exclusion restriction cannot be tested with one instrument. A direct effect δ changes the estimate to β(δ) = (reduced form − δ) / first stage. Because the first stage is small (0.388), the bias is amplified: each 0.1 of δ shifts β by about 0.26.',
+      sol: ['The exclusion restriction cannot be tested with one instrument. A direct effect δ changes the estimate to β(δ) = (reduced form − δ) / first stage. Because the first stage is small (0.388), the bias is amplified: any direct effect is multiplied by 1/0.388 ≈ 2.6.',
             'A positive δ (cohort more critical of Israel for other reasons) inflates the IV estimate; a negative δ (e.g. stronger feelings of guilt) would make it too small. Including "born before 1960" helps by comparing the 1930–45 cohort only with people born 1946–59, but it cannot rule out cohort-specific experiences.'] }
   ];
   const list = $('quiz-list');
-  QUIZ.forEach((item, qi) => {
+  if (list) QUIZ.forEach((item, qi) => {
     const det = document.createElement('details');
     det.innerHTML = `<summary><span class="question-no">0${qi + 1}</span><span>Question ${qi + 1} <small>${item.level}</small></span></summary>
       <div class="details-body"><p class="quiz-q">${item.q}</p>
