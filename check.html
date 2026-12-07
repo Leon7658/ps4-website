@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An interactive replication of Binstok, Gould and Kaplan (2024), Policies or Prejudices?">
+  <title>Our check | Policies or Prejudices?</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body data-page="check">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="nav-inner wrap">
+      <a class="brand" href="index.html" aria-label="Policies or Prejudices? Home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Policies or Prejudices?<small>AN INTERACTIVE REPLICATION</small></span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">Menu <span aria-hidden="true">☰</span></button>
+      <nav class="navigation" id="navigation" aria-label="Main navigation">
+        <a href="index.html" data-page="home">Home</a><a href="question.html" data-page="question">Question</a><a href="method.html" data-page="method">Method</a><a href="results.html" data-page="results">Results</a><a href="check.html" data-page="check">Our check</a><a href="verdict.html" data-page="verdict">Verdict</a><a href="quiz.html" data-page="quiz">Quiz</a>
+        <a class="nav-external" href="https://github.com/tiny-dora/ps3-replication" target="_blank" rel="noopener noreferrer">Code <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page-band"><div class="wrap">
+      <p class="page-crumb"><a href="index.html">Home</a> <span aria-hidden="true">/</span> Step 4 of 6</p>
+      <ol class="stepper" aria-label="Your path through the study"><li class="done"><a href="question.html"><span>1</span>The question</a></li><li class="done"><a href="method.html"><span>2</span>The method</a></li><li class="done"><a href="results.html"><span>3</span>The results</a></li><li class="current"><a href="check.html" aria-current="step"><span>4</span>Our check</a></li><li class=""><a href="verdict.html"><span>5</span>The verdict</a></li><li class=""><a href="quiz.html"><span>6</span>Quiz</a></li></ol>
+    </div></div>
+    <section class="section wrap chapter" id="extension">
+      <div class="chapter-number">04<span></span></div>
+      <div class="chapter-content">
+        <div class="section-heading"><p class="eyebrow section-label">CRITICAL EVALUATION &amp; EXTENSION</p><h2>How much should we trust the causal claim?</h2><p>First, where the method could go wrong. Then our own tests, beyond the paper. Both point the same way: the direction of the effect holds up, but its size is fragile.</p></div>
+
+        <h3 class="sub-heading">Part 1 · Where the method could go wrong</h3>
+        <div class="card-grid two">
+          <div class="mini-card warn"><span class="mini-no">!</span><h4>Main threat: generation is the same as age</h4><p>In a single survey from 2016, "born 1930–45" means "aged 71–86", compared with 56- to 70-year-olds. The survey cannot tell whether this group differs because it was indoctrinated as children, or simply because it is older.</p><p class="mini-verdict">Sign of it: the first stage drops from 0.874 to 0.507 once "born before 1960" is controlled.</p></div>
+          <div class="mini-card warn"><span class="mini-no">!</span><h4>This generation differs in more than antisemitism</h4><p>Compared with people born 1946–60, it is also more right-wing (+0.24) and more negative about foreigners (−0.42) and Islam (−0.24).</p><p class="mini-verdict">So other direct paths to views on Israel are plausible.</p></div>
+          <div class="mini-card"><span class="mini-no">?</span><h4>The authors' defence has gaps</h4><p>They show that the "born before 1960" effect is insignificant, that the estimate rises with more controls, and that dropping those born 1940–45 barely changes it (0.90).</p><p class="mini-verdict">But: that test has low power, dropping a group does not test the assumption, and the rising estimates differ by less than one standard error.</p></div>
+          <div class="mini-card"><span class="mini-no">?</span><h4>The instrument is weak</h4><p>F = 10.5 in the main column and below 10 in columns 6–8, not reported in the paper. With a weak instrument, the estimate is biased towards OLS and the usual tests reject too often.</p><p class="mini-verdict">It also multiplies any violation of the assumption by about 2.6.</p></div>
+        </div>
+
+        <h3 class="sub-heading">Part 2 · Our extension</h3>
+
+        <div class="added-grid">
+          <div class="added-item"><span class="added-no">1</span><p><strong>We found a weak spot the paper doesn't mention.</strong> When we rebuilt the analysis, we computed how strongly the "Nazi-era generation" actually differs in antisemitism. The difference is small (F = 10.5), and the paper does not report this number.</p></div>
+          <div class="added-item"><span class="added-no">2</span><p><strong>We recomputed the uncertainty correctly.</strong> With such a small difference, the usual confidence intervals are too narrow. We use two methods that stay valid (panel A).</p></div>
+          <div class="added-item"><span class="added-no">3</span><p><strong>We tested the key assumption.</strong> We ask how big an alternative explanation would have to be to overturn the result (panel B, with the slider).</p></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading"><h3>A. Is the generation gap big enough to build on?</h3><span class="component-label">WEAK-INSTRUMENT TEST</span></div>
+          <p class="prose"><strong>In short: barely.</strong> The natural experiment only works if the Nazi-era generation differs clearly in antisemitism from the comparison group. Once the authors compare them only with people born 1946–60, that difference becomes small. Statisticians call this a "weak instrument". With a weak instrument, the usual confidence intervals are too narrow, so the result looks more certain than it is.</p>
+          <ul class="result-pills">
+            <li><b>Standard method</b> 0.18 to 1.51 <span class="badge badge-ok">excludes 0</span></li>
+            <li><b>tF (Lee et al., 2022)</b> −0.28 to 1.98 <span class="badge badge-warn">includes 0</span></li>
+            <li><b>Anderson–Rubin</b> 0.33 to 2.18 <span class="badge badge-ok">excludes 0</span>, but very wide</li>
+          </ul>
+          <p class="prose-muted" style="margin-top:12px">The lower Anderson–Rubin bound (0.33) is still above the OLS estimate (0.144). So "IV larger than OLS" survives, if the key assumption holds exactly.</p>
+          <div class="filters" style="margin-top:18px"><label class="select-field">Column of Table 10 (Israel unjust)<select id="weak-col"></select></label></div>
+          <div class="chart-frame"><svg class="chart" id="weak-chart" viewBox="0 0 600 170" role="img" aria-label="Three 95% confidence intervals for the selected column"></svg></div>
+          <details><summary>Show the full table for all columns</summary>
+            <div class="details-body">
+              <p class="prose-muted">F measures how strongly the instrument shifts antisemitism. It falls from 71.9 in column 1 to 10.5 in the main specification (column 4) and below 10 in columns 6–8. The paper does not report these numbers.</p>
+              <div class="table-scroll">
+                <table class="weak-table">
+                  <caption class="sr-only">Weak-instrument-robust inference, all columns</caption>
+                  <thead><tr><th scope="col">Col.</th><th scope="col" class="num">F</th><th scope="col" class="num">IV</th><th scope="col" class="num">95% CI ±1.96</th><th scope="col" class="num">tF crit.</th><th scope="col" class="num">95% CI tF</th><th scope="col" class="num">95% CI AR</th></tr></thead>
+                  <tbody id="weak-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+          <p class="panel-note" id="weak-status" aria-live="polite"></p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading"><h3>B. What if growing up in 1930–45 shapes views on Israel directly?</h3><span class="component-label">SENSITIVITY CHECK</span></div>
+          <p class="prose"><strong>In short: a small direct effect is enough to change the conclusion.</strong> The method assumes this generation is more critical of Israel <em>only</em> because it is more antisemitic. Two other plausible reasons:</p>
+          <div class="reason-row">
+            <div><b>δ &gt; 0</b> War and flight may create sympathy for displaced Palestinians, so the IV estimate is too high.</div>
+            <div><b>δ &lt; 0</b> Post-war guilt may make them more protective of Israel, so the IV estimate is too low.</div>
+          </div>
+          <p class="prose-muted">Move the slider to assume such a direct effect δ (points on the 1–7 scale). Because the first stage is small (0.388), any direct effect is multiplied by 1/0.388 ≈ 2.6: β(δ) = (0.330 − δ) / 0.388.</p>
+          <div class="slider-heading" style="margin-top:20px"><label for="delta">Assumed direct effect (δ)</label><output id="delta-value" for="delta">0.00</output></div>
+          <input id="delta" type="range" min="-0.3" max="0.4" step="0.01" value="0">
+          <div class="range-labels"><span>−0.30 (cohort is less critical of Israel)</span><span>+0.40 (more critical)</span></div>
+          <div class="presets" aria-label="Jump to a value of delta">
+            <button class="chip" type="button" data-delta="0">δ = 0 (authors)</button>
+            <button class="chip" type="button" data-delta="0.13">No longer significant</button>
+            <button class="chip" type="button" data-delta="0.27">IV ≈ OLS</button>
+          </div>
+          <div class="ext-readout">
+            <div class="stat"><strong id="ext-beta">0.85</strong><span>Estimated effect, given δ</span></div>
+            <div class="stat"><strong id="ext-ci">[0.18, 1.51]</strong><span>95% range, standard</span></div>
+            <div class="stat"><strong id="ext-ar">[0.33, 2.18]</strong><span>95% range, weak-instrument robust (AR)</span></div>
+          </div>
+          <p class="ext-verdict" id="ext-verdict" aria-live="polite"></p>
+          <div class="chart-frame"><svg class="chart" id="ext-chart" viewBox="0 0 600 300" role="img" aria-label="Line chart of the IV estimate and its confidence intervals as the assumed direct effect delta changes"></svg></div>
+          <div class="legend"><span><i></i>IV estimate</span><span><i class="band"></i>95% CI (±1.96)</span><span><i class="ar"></i>95% Anderson–Rubin CI</span><span><i class="ref"></i>OLS benchmark (0.144)</span></div>
+          <button class="text-button" id="reset-delta" type="button">↺ Reset assumption</button>
+        </div>
+        <div class="callout"><strong>What this means:</strong> A direct effect of just 0.13 points on a 7-point scale is enough to make the effect statistically insignificant. At 0.27 points, the causal estimate falls to the level of the simple comparison, and the paper's "hidden prejudice" story is no longer needed. Effects this small cannot be ruled out with the data.</div>
+
+        <details class="more"><summary>Strengths and limits of our extension</summary>
+          <div class="details-body">
+            <p><strong>Strengths.</strong> The inference stays valid even though the instrument is weak. And it is transparent: the slider shows directly how large a violation of the key assumption the result can withstand.</p>
+            <p><strong>Limits.</strong> δ is an assumption, not an estimate, and the sensitivity check only covers the main specification. tF and Anderson–Rubin correct the uncertainty, but not a possible bias of the estimate itself. To improve it, one could argue for a plausible value of δ with external data, for example from a similar survey or another country.</p>
+          </div>
+        </details>
+        <a class="back-link" href="results.html">← Back: The results</a>
+        <a class="next-link" href="verdict.html"><span>Next</span>So where does this leave the paper's conclusion? →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="wrap footer-inner"><div><a class="footer-title" href="index.html">Policies or Prejudices?</a><p>University of Zurich · Empirical Methods · Fall 2026</p><p class="footer-note">Student replication project · Data: ALLBUS 2016 (GESIS, ZA5252). All numbers come from our replication report and R replication package.</p></div><div class="footer-links"><a href="https://doi.org/10.1093/jeea/jvae013" target="_blank" rel="noopener noreferrer">Original paper ↗</a><a href="https://github.com/tiny-dora/ps3-replication" target="_blank" rel="noopener noreferrer">Replication code ↗</a><a href="index.html">Back to start ↑</a></div></div></footer>
+</body>
+</html>
