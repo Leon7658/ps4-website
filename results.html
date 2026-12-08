@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An interactive replication of Binstok, Gould and Kaplan (2024), Policies or Prejudices?">
+  <title>The results | Policies or Prejudices?</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body data-page="results">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="nav-inner wrap">
+      <a class="brand" href="index.html" aria-label="Policies or Prejudices? Home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Policies or Prejudices?<small>AN INTERACTIVE REPLICATION</small></span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">Menu <span aria-hidden="true">☰</span></button>
+      <nav class="navigation" id="navigation" aria-label="Main navigation">
+        <a href="index.html" data-page="home">Home</a><a href="question.html" data-page="question">Question</a><a href="method.html" data-page="method">Method</a><a href="results.html" data-page="results">Results</a><a href="check.html" data-page="check">Our check</a><a href="verdict.html" data-page="verdict">Verdict</a><a href="quiz.html" data-page="quiz">Quiz</a>
+        <a class="nav-external" href="https://github.com/tiny-dora/ps3-replication" target="_blank" rel="noopener noreferrer">Code <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page-band"><div class="wrap">
+      <p class="page-crumb"><a href="index.html">Home</a> <span aria-hidden="true">/</span> Step 3 of 6</p>
+      <ol class="stepper" aria-label="Your path through the study"><li class="done"><a href="question.html"><span>1</span>The question</a></li><li class="done"><a href="method.html"><span>2</span>The method</a></li><li class="current"><a href="results.html" aria-current="step"><span>3</span>The results</a></li><li class=""><a href="check.html"><span>4</span>Our check</a></li><li class=""><a href="verdict.html"><span>5</span>The verdict</a></li><li class=""><a href="quiz.html"><span>6</span>Quiz</a></li></ol>
+    </div></div>
+    <section class="section wrap chapter" id="results">
+      <aside class="chapter-side"><div class="chapter-number">03<span></span></div><nav class="toc" aria-label="On this page"></nav></aside>
+      <div class="chapter-content">
+        <div class="section-heading"><p class="eyebrow section-label">THE RESULTS</p><h2>The link is clear. Its size depends on the method.</h2><p>Both approaches find that more antisemitic views go with more criticism of Israel. The natural experiment gives a much larger number, but also a much less precise one.</p></div>
+
+        <div data-toc="Key takeaways" class="card-grid">
+          <div class="mini-card"><span class="mini-no">1</span><h4>Simple comparison: small but solid</h4><p>Main outcome, "Israel is unjust": one more point of antisemitism goes with about <strong>0.12–0.16</strong> more points of criticism of Israel, however many characteristics we hold fixed.</p></div>
+          <div class="mini-card"><span class="mini-no">2</span><h4>Natural experiment: 5–6× larger</h4><p>For the same outcome, the estimate rises to <strong>0.85</strong>, and to <strong>0.98</strong> with all controls. The authors' explanation: people hide antisemitism, so the simple comparison is too small.</p></div>
+          <div class="mini-card warn"><span class="mini-no">3</span><h4>But much less certain</h4><p>Switch to IV in the chart: the lines (plausible range) get much longer. The true effect could be small or very large.</p></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading"><h3 data-toc="Compare the methods">Try it: compare the two methods</h3><span class="component-label">TABLES 7 &amp; 10</span></div>
+          <p class="prose-muted">Switch between the methods and outcomes. Columns further right hold more characteristics fixed. Click a dot to see its numbers in the table below.</p>
+          <div class="filters">
+            <div><span class="field-label" id="model-label">Estimation method</span><div class="segmented" role="group" aria-labelledby="model-label"><button type="button" data-model="OLS" aria-pressed="true">OLS</button><button type="button" data-model="IV" aria-pressed="false">IV</button></div></div>
+            <label class="select-field">Outcome<select id="outcome"><option value="unjust">Israel is unjust to Palestinians</option><option value="policy">Israel's policy makes dislike of Jews understandable</option></select></label>
+            <label class="select-field">Characteristics held fixed<select id="column"></select></label>
+          </div>
+          <div class="chart-frame"><svg class="chart" id="coef-chart" viewBox="0 0 600 260" role="img" aria-labelledby="chart-title"><title id="chart-title">Coefficient plot</title></svg></div>
+          <div class="legend"><span><i class="ci"></i>Estimated effect (dot) and 95% range of plausible values (line)</span><span><i class="sel"></i>Selected column</span></div>
+          <p class="spec-note" id="spec-note"></p>
+          <p class="panel-note" id="policy-note" hidden><strong>Note on this outcome:</strong> "Given Israel's policies, I can understand why people are against Jews" is itself close to an antisemitic attitude. A strong link with "Jews have too much influence" is therefore expected, and these numbers are not a clean measure of criticism of Israel.</p>
+          <div class="table-scroll">
+            <table>
+              <caption class="sr-only">Selected regression result, ours next to the paper</caption>
+              <thead><tr><th scope="col">Statistic</th><th scope="col" class="num">Our replication</th><th scope="col" class="num">Paper</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Effect of "Jews too much influence"</th><td class="num" id="r-coef">—</td><td class="num" id="p-coef">—</td></tr>
+                <tr><th scope="row">Standard error</th><td class="num" id="r-se">—</td><td class="num" id="p-se">—</td></tr>
+                <tr><th scope="row">95% confidence interval</th><td class="num" id="r-ci">—</td><td class="num">—</td></tr>
+                <tr id="first-stage" hidden><th scope="row">First-stage F-statistic (robust)</th><td class="num" id="r-f">—</td><td class="num">not reported</td></tr>
+                <tr><th scope="row">Observations</th><td class="num" id="r-n">—</td><td class="num" id="p-n">—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="panel-note" id="result-status" aria-live="polite"></p>
+        </div>
+        <div class="callout" id="size-callout"><strong>How big is 0.85?</strong> (main outcome, "Israel is unjust") Two people typically differ by <strong>1.9 points</strong> in antisemitism (one standard deviation, Table 6). Multiply this by each estimate: <strong>IV: 0.85 × 1.9 ≈ 1.6 points</strong> more criticism of Israel, about as large as the typical spread of that answer (standard deviation 1.6). <strong>Simple comparison: 0.14 × 1.9 ≈ 0.3 points</strong>, only about a sixth of that. Which number is closer to the truth is the question of Section 04.</div>
+        <a class="back-link" href="method.html">← Back: The method</a>
+        <a class="next-link" href="check.html"><span>Next</span>Can we trust the bigger number? Our own checks →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="wrap footer-inner"><div><a class="footer-title" href="index.html">Policies or Prejudices?</a><p>University of Zurich · Empirical Methods · Fall 2026</p><p class="footer-note">Student replication project · Data: ALLBUS 2016 (GESIS, ZA5252). All numbers come from our replication report and R replication package.</p></div><div class="footer-links"><a href="https://doi.org/10.1093/jeea/jvae013" target="_blank" rel="noopener noreferrer">Original paper ↗</a><a href="https://github.com/tiny-dora/ps3-replication" target="_blank" rel="noopener noreferrer">Replication code ↗</a><a href="index.html">Back to start ↑</a></div></div></footer>
+</body>
+</html>

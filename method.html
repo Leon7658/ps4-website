@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An interactive replication of Binstok, Gould and Kaplan (2024), Policies or Prejudices?">
+  <title>The method | Policies or Prejudices?</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body data-page="method">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="nav-inner wrap">
+      <a class="brand" href="index.html" aria-label="Policies or Prejudices? Home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Policies or Prejudices?<small>AN INTERACTIVE REPLICATION</small></span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">Menu <span aria-hidden="true">☰</span></button>
+      <nav class="navigation" id="navigation" aria-label="Main navigation">
+        <a href="index.html" data-page="home">Home</a><a href="question.html" data-page="question">Question</a><a href="method.html" data-page="method">Method</a><a href="results.html" data-page="results">Results</a><a href="check.html" data-page="check">Our check</a><a href="verdict.html" data-page="verdict">Verdict</a><a href="quiz.html" data-page="quiz">Quiz</a>
+        <a class="nav-external" href="https://github.com/tiny-dora/ps3-replication" target="_blank" rel="noopener noreferrer">Code <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page-band"><div class="wrap">
+      <p class="page-crumb"><a href="index.html">Home</a> <span aria-hidden="true">/</span> Step 2 of 6</p>
+      <ol class="stepper" aria-label="Your path through the study"><li class="done"><a href="question.html"><span>1</span>The question</a></li><li class="current"><a href="method.html" aria-current="step"><span>2</span>The method</a></li><li class=""><a href="results.html"><span>3</span>The results</a></li><li class=""><a href="check.html"><span>4</span>Our check</a></li><li class=""><a href="verdict.html"><span>5</span>The verdict</a></li><li class=""><a href="quiz.html"><span>6</span>Quiz</a></li></ol>
+    </div></div>
+    <section class="section wrap chapter" id="methods">
+      <aside class="chapter-side"><div class="chapter-number">02<span></span></div><nav class="toc" aria-label="On this page"></nav></aside>
+      <div class="chapter-content">
+        <div class="section-heading"><p class="eyebrow section-label">THE METHOD</p><h2>How can you tell cause from coincidence?</h2><p>The authors use history as a natural experiment: one generation was taught to hate Jews before Israel even existed.</p></div>
+        <div data-toc="Three steps" class="card-grid steps">
+          <div class="mini-card"><span class="mini-no">1</span><h4>Simple comparison</h4><p>Compare people with more and less antisemitic answers, holding age, education, region and politics fixed.</p><p class="mini-verdict">Shows a clear link, but can't prove the cause.</p></div>
+          <div class="mini-card"><span class="mini-no">2</span><h4>Natural experiment</h4><p>Germans born 1930–45 were indoctrinated against Jews in school and in the Hitler Youth, and this shaped their views for life. The State of Israel did not exist yet, so the indoctrination was directed against Jews, not Israel.</p><p class="mini-verdict">If this generation is also more critical of Israel, antisemitism should be the reason.</p></div>
+          <div class="mini-card"><span class="mini-no">3</span><h4>The calculation</h4><p>This generation is 0.39 points more antisemitic and 0.33 points more critical of Israel.</p><p class="mini-verdict">0.33 ÷ 0.39 ≈ <strong>0.85</strong>: the effect of one point of antisemitism.</p></div>
+        </div>
+
+        <div class="panel" style="margin-top:22px">
+          <div class="panel-heading"><h3 data-toc="The logic">The logic in one picture</h3><span class="component-label">INSTRUMENTAL VARIABLE</span></div>
+          <div class="diagram"><div><small>Z · the "experiment"</small><strong>Born 1930–1945</strong></div><span class="diagram-arrow" aria-hidden="true">→</span><div><small>X · the cause</small><strong>"Jews have too much influence"</strong></div><span class="diagram-arrow" aria-hidden="true">→</span><div><small>Y · the outcome</small><strong>Criticism of Israel</strong></div></div>
+          <p class="panel-note">The method only works if the arrows are the <em>only</em> path. Growing up in 1930–45 may affect views of Israel through antisemitism, and through nothing else. Other experiences of this generation, such as war, flight or post-war guilt, would break the logic. This assumption cannot be tested with the data; Section 04 asks what happens if it fails.</p>
+        </div>
+
+        <div class="glossary">
+          <p class="guide-label">WORDS YOU WILL MEET ON THIS PAGE</p>
+          <dl>
+            <div><dt>OLS</dt><dd>The simple comparison (step 1).</dd></div>
+            <div><dt>IV / instrument</dt><dd>The natural experiment (step 2); the instrument is "born 1930–45".</dd></div>
+            <div><dt>Coefficient</dt><dd>How many points the outcome moves when antisemitism rises by one point.</dd></div>
+            <div><dt>Confidence interval</dt><dd>The range of plausible values. If it includes 0, there may be no effect at all.</dd></div>
+          </dl>
+        </div>
+
+        <details data-toc="Econometric details"><summary>Econometric details: equations and assumptions</summary>
+          <div class="details-body">
+            <p><strong>OLS (Table 7).</strong> For person <i>i</i>:</p>
+            <div class="eq">Y<sub>i</sub> = α + β X<sub>i</sub> + γ<sub>1</sub> age<sub>i</sub> + γ<sub>2</sub> age<sub>i</sub><sup>2</sup> + W<sub>i</sub>′δ + ε<sub>i</sub></div>
+            <p>Columns 1–7 add controls step by step: gender, education, county share of foreigners and unemployment rate with state fixed effects, political spectrum and religion, national pride, and views on foreigners and Islam.</p>
+            <p><strong>2SLS (Table 10).</strong> The first stage and the second stage are</p>
+            <div class="eq">X<sub>i</sub> = π Z<sub>i</sub> + W<sub>i</sub>′γ + v<sub>i</sub> &nbsp;&nbsp;&nbsp;&nbsp; Y<sub>i</sub> = β X̂<sub>i</sub> + W<sub>i</sub>′δ + u<sub>i</sub></div>
+            <p>where Z<sub>i</sub> = 1 if born 1930–45. From column 2 on, a dummy for being born before 1960 is included, so the instrument compares the 1930–45 cohort with people born 1946–59, not with all younger people. With one instrument, β̂<sub>IV</sub> = reduced form / first stage.</p>
+            <p><strong>Assumptions.</strong></p>
+            <ul>
+              <li><strong>Relevance:</strong> Cov(Born1930–45, JewsInfluence) ≠ 0. The cohort must shift antisemitic views; we measure this with the robust first-stage F-statistic.</li>
+              <li><strong>Exogeneity (exclusion):</strong> Cov(Born1930–45, ε) = 0. Being born 1930–45 rather than 1946–60 may affect views on Israel only through antisemitism. This cannot be tested; our extension asks how much a violation would matter.</li>
+            </ul>
+            <p><strong>Standard errors</strong> follow the authors' Stata code: HC1 for OLS, HC0 for IV. Each column uses its own complete cases, so N changes across columns.</p>
+          </div>
+        </details>
+        <a class="back-link" href="question.html">← Back: The question</a>
+        <a class="next-link" href="results.html"><span>Next</span>What do the two methods find? →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="wrap footer-inner"><div><a class="footer-title" href="index.html">Policies or Prejudices?</a><p>University of Zurich · Empirical Methods · Fall 2026</p><p class="footer-note">Student replication project · Data: ALLBUS 2016 (GESIS, ZA5252). All numbers come from our replication report and R replication package.</p></div><div class="footer-links"><a href="https://doi.org/10.1093/jeea/jvae013" target="_blank" rel="noopener noreferrer">Original paper ↗</a><a href="https://github.com/tiny-dora/ps3-replication" target="_blank" rel="noopener noreferrer">Replication code ↗</a><a href="index.html">Back to start ↑</a></div></div></footer>
+</body>
+</html>

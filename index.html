@@ -8,29 +8,28 @@
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
 </head>
-<body>
+<body data-page="home">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="nav-inner wrap">
-      <a class="brand" href="#top" aria-label="Policies or Prejudices? Home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Policies or Prejudices?<small>AN INTERACTIVE REPLICATION</small></span></a>
+      <a class="brand" href="index.html" aria-label="Policies or Prejudices? Home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Policies or Prejudices?<small>AN INTERACTIVE REPLICATION</small></span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">Menu <span aria-hidden="true">☰</span></button>
       <nav class="navigation" id="navigation" aria-label="Main navigation">
-        <a href="#overview">Overview</a><a href="#background">Data</a><a href="#methods">Methods</a><a href="#results">Results</a><a href="#extension">Extension</a><a href="#quiz">Quiz</a>
+        <a href="index.html" data-page="home">Home</a><a href="question.html" data-page="question">Question</a><a href="method.html" data-page="method">Method</a><a href="results.html" data-page="results">Results</a><a href="check.html" data-page="check">Our check</a><a href="verdict.html" data-page="verdict">Verdict</a><a href="quiz.html" data-page="quiz">Quiz</a>
         <a class="nav-external" href="https://github.com/tiny-dora/ps3-replication" target="_blank" rel="noopener noreferrer">Code <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <!-- ============================== HERO ============================== -->
     <section class="hero" id="top">
       <div class="wrap hero-inner">
         <div class="hero-copy">
           <p class="eyebrow hero-kicker"><span></span> UNIVERSITY OF ZURICH <span class="dot">·</span> EMPIRICAL METHODS 2026</p>
           <h1>Policies or<br><em>Prejudices?</em></h1>
-          <p class="hero-subtitle">Is criticism of Israel driven by Israel's policies, or partly by views about Jews? An interactive look at the evidence from a German survey.</p>
+          <p class="hero-subtitle">When people criticise Israel, is it only about what Israel does, or also about how they feel about Jews? We replicated a published study on German survey data and checked how convincing its answer is.</p>
           <p class="hero-reference">Replicating Binstok, Gould &amp; Kaplan (2024), <i>Journal of the European Economic Association</i></p>
-          <div class="hero-actions"><a class="button button-primary" href="#overview">Explore the research <span aria-hidden="true">↓</span></a><a class="button button-outline" href="https://doi.org/10.1093/jeea/jvae013" target="_blank" rel="noopener noreferrer">Original paper <span aria-hidden="true">↗</span></a></div>
+          <div class="hero-actions"><a class="button button-primary" href="question.html">Start the tour <span aria-hidden="true">→</span></a><a class="button button-outline" href="https://doi.org/10.1093/jeea/jvae013" target="_blank" rel="noopener noreferrer">Original paper <span aria-hidden="true">↗</span></a></div>
         </div>
         <div class="hero-visual" aria-hidden="true">
           <svg viewBox="0 0 420 320" fill="none">
@@ -49,176 +48,36 @@
       </div>
     </section>
 
-    <!-- ============================== OVERVIEW ============================== -->
     <section class="overview section wrap" id="overview">
-      <div class="section-heading"><p class="eyebrow section-label">OVERVIEW</p><h2>The research at a glance</h2><p>The paper in three cards</p></div>
+      <div class="section-heading"><p class="eyebrow section-label">PAPER SUMMARY</p><h2>The study in two minutes</h2><p>What the authors asked, what they found, and what we found when we checked their work.</p></div>
       <div class="summary-grid">
-        <article class="summary-card"><span class="card-number">01 / QUESTION</span><h3>Research question</h3><p>Many people in Germany are critical of Israel. Is this criticism only about Israel's policies, or do antisemitic views also cause it? A simple correlation can't tell the two apart, because both views may share the same causes.</p></article>
-        <article class="summary-card"><span class="card-number">02 / EVIDENCE</span><h3>Main findings</h3><p>In the ALLBUS 2016 survey, people who say Jews have "too much influence" are more critical of Israel. When the authors use the birth cohort 1930–45 as an instrument, the estimated effect grows from about 0.15 (OLS) to about 0.85 (IV) points on a 7-point scale.</p></article>
-        <article class="summary-card contribution"><span class="card-number">03 / REPLICATION</span><h3>Our contribution</h3><p>We re-coded the ALLBUS part of the study in R. All 32 regression coefficients and all sample sizes match the paper exactly. Our extension shows that the IV result relies on a weak instrument and is sensitive to small violations of the exclusion restriction.</p></article>
+        <article class="summary-card"><span class="card-number">01 / THE QUESTION</span><h3>Is some criticism of Israel driven by prejudice against Jews?</h3><p>People with negative views of Jews also tend to be more critical of Israel. The authors ask whether antisemitism actually <em>causes</em> part of that criticism, or whether both just come from the same source.</p></article>
+        <article class="summary-card"><span class="card-number">02 / WHAT THE AUTHORS FIND</span><h3>Yes, and more than surveys suggest</h3><p>Germans who went to school under Nazi propaganda are more antisemitic <em>and</em> more critical of Israel than those born just after the war. The authors conclude: antisemitism drives criticism of Israel, and more strongly than surveys show. A second analysis with UK Twitter data points the same way.</p></article>
+        <article class="summary-card contribution"><span class="card-number">03 / WHAT WE FIND</span><h3>The link is real, but the causal effect is uncertain</h3><p>Every number matches the paper, and the link is solid. But the generation comparison behind the causal claim is weak: a small alternative explanation is enough to make the effect disappear.</p></article>
       </div>
+
+      <div class="key-stats">
+        <div class="key-stat"><small class="stat-tag">OLS ESTIMATE</small><strong>0.14</strong><span><b>The simple link.</b> Among otherwise similar people, agreeing one point more that "Jews have too much influence" goes with 0.14 points more agreement that Israel is unjust to Palestinians.</span></div>
+        <div class="key-stat"><small class="stat-tag">IV ESTIMATE</small><strong>0.85</strong><span><b>The paper's causal estimate.</b> Using the Nazi-era generation as a natural experiment, the same one-point step causes 0.85 points more criticism of Israel: about six times the simple link.</span></div>
+        <div class="key-stat warn"><small class="stat-tag">FIRST-STAGE F</small><strong>10.5</strong><span><b>How strong the natural experiment is.</b> This test value (first-stage F) shows how clearly the Nazi-era generation differs in antisemitism. Around 10 or below counts as weak. The paper does not report it.</span></div>
+        <div class="key-stat warn"><small class="stat-tag">SENSITIVITY THRESHOLD δ</small><strong>0.13</strong><span><b>How fragile the result is.</b> If being born 1930–45 also shifted views on Israel directly, by just 0.13 points, the causal effect would no longer be statistically significant (robust test).</span></div>
+      </div>
+      <p class="key-note">Answers are on a 1–7 scale (1 = disagree, 7 = agree). All numbers from our replication report (Tables 1 and 2, Figure 2); details in <a href="results.html">step 3</a> and <a href="check.html">step 4</a>.</p>
     </section>
 
-    <!-- ============================== 01 DATA ============================== -->
-    <section class="section wrap chapter" id="background">
-      <div class="chapter-number">01<span></span></div>
-      <div class="chapter-content">
-        <div class="section-heading"><p class="eyebrow section-label">BACKGROUND &amp; DATA</p><h2>What are we trying to understand?</h2><p>The German General Social Survey (ALLBUS) 2016 asked the same people about Jews and about Israel.</p></div>
-        <p class="prose">The paper by Binstok, Gould and Kaplan studies social media posts and several surveys. We replicated the German survey part. ALLBUS 2016 is a representative survey of adults in Germany. Our main sample has <strong>2,795 respondents</strong>: native Germans born 1930–1990, excluding those of non-Christian religion, as in the authors' code.</p>
-        <p class="prose">All attitude questions use a scale from 1 (completely disagree) to 7 (completely agree). Two questions measure views of Israel (the outcomes). One measures antisemitism (the explanatory variable).</p>
-
-        <div class="stat-row">
-          <div class="stat"><strong>5.30</strong><span>Mean agreement: "It is unjust that Israel takes land from the Palestinians" (outcome 1)</span></div>
-          <div class="stat"><strong>3.55</strong><span>Mean agreement: "Israel's policy makes me understand why people dislike Jews" (outcome 2)</span></div>
-          <div class="stat"><strong>3.09</strong><span>Mean agreement: "Jews have too much influence in the world" (explanatory variable)</span></div>
-        </div>
-
-        <div class="two-col">
-          <div class="panel">
-            <div class="panel-heading"><h3>Antisemitism by birth decade</h3><span class="component-label">FIGURE 7</span></div>
-            <div class="chart-frame"><svg class="chart" id="fig7" viewBox="0 0 460 266" role="img" aria-label="Bar chart: mean agreement that Jews have too much influence falls from 3.91 for people born in the 1930s to 2.45 for people born in the 1980s."></svg></div>
-            <p class="panel-note">Mean agreement with "Jews have too much influence" (1–7). Older cohorts agree more. The cohort born 1930–45, which grew up in the Nazi era and its aftermath, is the basis of the instrument. Our values are identical to the paper's Figure 7.</p>
-          </div>
-          <div class="panel">
-            <div class="panel-heading"><h3>Descriptive statistics</h3><span class="component-label">TABLE 6</span></div>
-            <div class="table-scroll" style="margin-top:0">
-              <table>
-                <caption class="sr-only">Selected summary statistics, ours next to the paper</caption>
-                <thead><tr><th scope="col">Variable</th><th scope="col" class="num">Mean</th><th scope="col" class="num">SD</th><th scope="col" class="num">Paper</th></tr></thead>
-                <tbody id="t6-body"></tbody>
-              </table>
-            </div>
-            <p class="panel-note">Estimation sample of the fullest regression, N = 2,336. "Paper" shows the published mean.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================== 02 METHODS ============================== -->
-    <section class="section wrap chapter" id="methods">
-      <div class="chapter-number">02<span></span></div>
-      <div class="chapter-content">
-        <div class="section-heading"><p class="eyebrow section-label">METHODOLOGY</p><h2>From correlation to causation</h2><p>Why a simple regression isn't enough, and how an instrument helps.</p></div>
-        <p class="prose">An OLS regression of Israel views on antisemitic views shows a positive link. But it may not be causal. A third factor, such as general distrust of foreigners or political extremism, could drive both views. Survey answers are also noisy, and measurement error pulls the OLS estimate towards zero.</p>
-        <p class="prose">The authors therefore use an <strong>instrumental variable</strong>: being born between 1930 and 1945. These cohorts went to school and grew up in the Nazi era or its immediate aftermath, and they hold more antisemitic views today. If being born in these years affects Israel views <em>only</em> through antisemitism, the instrument isolates the causal effect.</p>
-
-        <div class="panel" style="margin-top:22px">
-          <div class="panel-heading"><h3>The research design</h3><span class="component-label">IV DIAGRAM</span></div>
-          <div class="diagram"><div><small>Z</small><strong>Born 1930–1945</strong></div><span class="diagram-arrow" aria-hidden="true">→</span><div><small>X</small><strong>"Jews have too much influence"</strong></div><span class="diagram-arrow" aria-hidden="true">→</span><div><small>Y</small><strong>"Israel is unjust" / "Israeli policy justifies antisemitism"</strong></div></div>
-          <p class="panel-note">Main specification (Table 10, column 4). First stage: being born 1930–45 raises agreement with the antisemitic statement by 0.39 points. Reduced form: it raises agreement that Israel is unjust by 0.33 points. IV estimate = 0.33 / 0.39 = 0.85.</p>
-        </div>
-
-        <details><summary>Explore the econometric methodology</summary>
-          <div class="details-body">
-            <p><strong>OLS (Table 7).</strong> For person <i>i</i>:</p>
-            <div class="eq">Y<sub>i</sub> = α + β X<sub>i</sub> + γ<sub>1</sub> age<sub>i</sub> + γ<sub>2</sub> age<sub>i</sub><sup>2</sup> + W<sub>i</sub>′δ + ε<sub>i</sub></div>
-            <p>Columns 1–7 add controls step by step: gender, education, county share of foreigners and unemployment rate with state fixed effects, political spectrum and religion, national pride, and views on foreigners and Islam.</p>
-            <p><strong>2SLS (Table 10).</strong> The first stage and the second stage are</p>
-            <div class="eq">X<sub>i</sub> = π Z<sub>i</sub> + W<sub>i</sub>′γ + v<sub>i</sub> &nbsp;&nbsp;&nbsp;&nbsp; Y<sub>i</sub> = β X̂<sub>i</sub> + W<sub>i</sub>′δ + u<sub>i</sub></div>
-            <p>where Z<sub>i</sub> = 1 if born 1930–45. From column 2 on, a dummy for being born before 1960 is included, so the instrument compares the 1930–45 cohort with people born 1946–59, not with all younger people. With one instrument, β̂<sub>IV</sub> = reduced form / first stage.</p>
-            <p><strong>Assumptions.</strong></p>
-            <ul>
-              <li><strong>Relevance:</strong> the cohort must shift antisemitic views. We test this with the robust first-stage F-statistic.</li>
-              <li><strong>Exclusion:</strong> the cohort may affect Israel views only through antisemitism. This can't be tested; our extension asks how much a violation would matter.</li>
-              <li><strong>Independence:</strong> given the controls, the cohort is as good as randomly assigned with respect to other causes of Israel views.</li>
-            </ul>
-            <p><strong>Standard errors</strong> follow the authors' Stata code: HC1 for OLS, HC0 for IV. Each column uses its own complete cases, so N changes across columns.</p>
-          </div>
-        </details>
-      </div>
-    </section>
-
-    <!-- ============================== 03 RESULTS ============================== -->
-    <section class="section wrap chapter" id="results">
-      <div class="chapter-number">03<span></span></div>
-      <div class="chapter-content">
-        <div class="section-heading"><p class="eyebrow section-label">EMPIRICAL RESULTS</p><h2>What does the evidence show?</h2><p>Choose the method, the outcome and the set of controls. Click a point in the chart to select a column.</p></div>
-        <div class="panel">
-          <div class="panel-heading"><h3>Explore the regression results</h3><span class="component-label">TABLES 7 &amp; 10</span></div>
-          <div class="filters">
-            <div><span class="field-label" id="model-label">Estimation method</span><div class="segmented" role="group" aria-labelledby="model-label"><button type="button" data-model="OLS" aria-pressed="true">OLS</button><button type="button" data-model="IV" aria-pressed="false">IV</button></div></div>
-            <label class="select-field">Outcome<select id="outcome"><option value="unjust">Israel is unjust to Palestinians</option><option value="policy">Israeli policy justifies antisemitism</option></select></label>
-            <label class="select-field">Specification<select id="column"></select></label>
-          </div>
-          <div class="chart-frame"><svg class="chart" id="coef-chart" viewBox="0 0 600 260" role="img" aria-labelledby="chart-title"><title id="chart-title">Coefficient plot</title></svg></div>
-          <div class="legend"><span><i class="ci"></i>Coefficient and 95% CI (±1.96 SE)</span><span><i class="sel"></i>Selected column</span></div>
-          <p class="spec-note" id="spec-note"></p>
-          <div class="table-scroll">
-            <table>
-              <caption class="sr-only">Selected regression result, ours next to the paper</caption>
-              <thead><tr><th scope="col">Statistic</th><th scope="col" class="num">Our replication</th><th scope="col" class="num">Paper</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">Coefficient on "Jews too much influence"</th><td class="num" id="r-coef">—</td><td class="num" id="p-coef">—</td></tr>
-                <tr><th scope="row">Standard error</th><td class="num" id="r-se">—</td><td class="num" id="p-se">—</td></tr>
-                <tr><th scope="row">95% confidence interval</th><td class="num" id="r-ci">—</td><td class="num">—</td></tr>
-                <tr id="first-stage" hidden><th scope="row">First-stage F-statistic (robust)</th><td class="num" id="r-f">—</td><td class="num">—</td></tr>
-                <tr><th scope="row">Observations</th><td class="num" id="r-n">—</td><td class="num" id="p-n">—</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="panel-note" id="result-status" aria-live="polite"></p>
-        </div>
-        <div class="callout"><strong>How to read it:</strong> A coefficient of 0.85 means: one more point of agreement that "Jews have too much influence" raises agreement that Israel acts unjustly by 0.85 points, both on the 1–7 scale. IV estimates are 3–6 times larger than OLS. This fits the idea that OLS is pulled towards zero by measurement error, but IV estimates are also much less precise.</div>
-      </div>
-    </section>
-
-    <!-- ============================== 04 EXTENSION ============================== -->
-    <section class="section wrap chapter" id="extension">
-      <div class="chapter-number">04<span></span></div>
-      <div class="chapter-content">
-        <div class="section-heading"><p class="eyebrow section-label">EXTENSION &amp; ROBUSTNESS</p><h2>How robust are the findings?</h2><p>Two checks the paper does not report: inference that stays valid with a weak instrument, and what happens if the exclusion restriction fails a little.</p></div>
-
-        <div class="panel">
-          <div class="panel-heading"><h3>A. Is the instrument strong enough?</h3><span class="component-label">WEAK-IV INFERENCE</span></div>
-          <p class="prose">Lee, McCrary, Moreira and Porter (2022) show that with one instrument the usual ±1.96 confidence interval only has correct coverage if the first-stage F is above about 104.7. Our F is 72 in column 1 and only 9–18 once the "born before 1960" control is added. We therefore report two robust alternatives: the <strong>tF interval</strong>, which widens the critical value, and the <strong>Anderson–Rubin (AR) interval</strong>, which is valid however weak the instrument is.</p>
-          <div class="filters" style="margin-top:18px"><label class="select-field">Column of Table 10 (Israel unjust)<select id="weak-col"></select></label></div>
-          <div class="chart-frame"><svg class="chart" id="weak-chart" viewBox="0 0 600 170" role="img" aria-label="Three 95% confidence intervals for the selected column"></svg></div>
-          <div class="table-scroll">
-            <table class="weak-table">
-              <caption class="sr-only">Weak-instrument-robust inference, all columns</caption>
-              <thead><tr><th scope="col">Col.</th><th scope="col" class="num">F</th><th scope="col" class="num">IV</th><th scope="col" class="num">95% CI ±1.96</th><th scope="col" class="num">tF crit.</th><th scope="col" class="num">95% CI tF</th><th scope="col" class="num">95% CI AR</th></tr></thead>
-              <tbody id="weak-body"></tbody>
-            </table>
-          </div>
-          <p class="panel-note" id="weak-status" aria-live="polite"></p>
-        </div>
-
-        <div class="panel">
-          <div class="panel-heading"><h3>B. Sensitivity to the exclusion restriction</h3><span class="component-label">PLAUSIBLY EXOGENOUS</span></div>
-          <p class="prose">Suppose being born 1930–45 also affects Israel views <em>directly</em>, by δ points, for example through personal memory of the war or of Israel's founding. Following Conley, Hansen and Rossi (2012), we subtract δ·Z from the outcome and re-estimate the main specification (Table 10, column 4). Because the first stage is only 0.39, every 0.1 of δ moves the estimate by about 0.26.</p>
-          <div class="slider-heading" style="margin-top:20px"><label for="delta">Assumed direct effect (δ)</label><output id="delta-value" for="delta">0.00</output></div>
-          <input id="delta" type="range" min="-0.3" max="0.4" step="0.01" value="0">
-          <div class="range-labels"><span>−0.30 (cohort is less critical of Israel)</span><span>+0.40 (more critical)</span></div>
-          <div class="presets" aria-label="Jump to a value of delta">
-            <button class="chip" type="button" data-delta="0">δ = 0 (authors)</button>
-            <button class="chip" type="button" data-delta="0.13">AR CI includes 0</button>
-            <button class="chip" type="button" data-delta="0.27">IV ≈ OLS</button>
-            <button class="chip" type="button" data-delta="0.33">IV ≈ 0</button>
-          </div>
-          <div class="ext-readout">
-            <div class="stat"><strong id="ext-beta">0.85</strong><span>IV estimate β(δ)</span></div>
-            <div class="stat"><strong id="ext-ci">[0.18, 1.51]</strong><span>95% CI, ±1.96 SE</span></div>
-            <div class="stat"><strong id="ext-ar">[0.33, 2.18]</strong><span>95% CI, Anderson–Rubin</span></div>
-          </div>
-          <p class="ext-verdict" id="ext-verdict" aria-live="polite"></p>
-          <div class="chart-frame"><svg class="chart" id="ext-chart" viewBox="0 0 600 300" role="img" aria-label="Line chart of the IV estimate and its confidence intervals as the assumed direct effect delta changes"></svg></div>
-          <div class="legend"><span><i></i>IV estimate</span><span><i class="band"></i>95% CI (±1.96)</span><span><i class="ar"></i>95% Anderson–Rubin CI</span><span><i class="ref"></i>OLS benchmark (0.144)</span></div>
-          <button class="text-button" id="reset-delta" type="button">↺ Reset assumption</button>
-        </div>
-        <div class="callout"><strong>Take-away:</strong> The positive effect survives weak-IV-robust inference in the main specification only with the AR interval; the tF interval includes zero from column 2 on. A direct cohort effect of just 0.13 points on a 7-point scale, about 8% of one standard deviation of the outcome, is enough for the AR interval to include zero. With δ ≈ 0.27, the IV estimate falls to the OLS value. The direction of the effect is robust; its size is not.</div>
-      </div>
-    </section>
-
-    <!-- ============================== 05 QUIZ ============================== -->
-    <section class="section wrap chapter" id="quiz">
-      <div class="chapter-number">05<span></span></div>
-      <div class="chapter-content">
-        <div class="section-heading"><p class="eyebrow section-label">KNOWLEDGE CHECK</p><h2>Test your understanding</h2><p>How well are you able to interpret what you have just learned?</p></div>
-        <div class="quiz-list" id="quiz-list"></div>
-      </div>
+    <section class="section wrap tour" id="tour">
+      <div class="section-heading"><p class="eyebrow section-label">TAKE THE TOUR</p><h2>Six short steps through the study</h2><p>Each page answers one question. Start with the first, or jump to what interests you.</p></div>
+      <ol class="tour-grid">
+          <li><a href="question.html"><span>1</span><strong>The question</strong><small>What is being asked, and why is it hard to answer?</small></a></li>
+          <li><a href="method.html"><span>2</span><strong>The method</strong><small>How the authors try to separate cause from coincidence.</small></a></li>
+          <li><a href="results.html"><span>3</span><strong>The results</strong><small>Explore the regression results yourself.</small></a></li>
+          <li><a href="check.html"><span>4</span><strong>Our check</strong><small>Where the method can go wrong, and our own tests.</small></a></li>
+          <li><a href="verdict.html"><span>5</span><strong>The verdict</strong><small>The paper's claims checked one by one.</small></a></li>
+          <li><a href="quiz.html"><span>6</span><strong>Quiz</strong><small>Three exam-style questions.</small></a></li>
+      </ol>
     </section>
   </main>
 
-  <footer class="footer"><div class="wrap footer-inner"><div><a class="footer-title" href="#top">Policies or Prejudices?</a><p>University of Zurich · Empirical Methods · Fall 2026</p><p class="footer-note">Student replication project · Data: ALLBUS 2016 (GESIS, ZA5252). All numbers come from our R replication package.</p></div><div class="footer-links"><a href="https://doi.org/10.1093/jeea/jvae013" target="_blank" rel="noopener noreferrer">Original paper ↗</a><a href="https://github.com/tiny-dora/ps3-replication" target="_blank" rel="noopener noreferrer">Replication code ↗</a><a href="#top">Back to top ↑</a></div></div></footer>
+  <footer class="footer"><div class="wrap footer-inner"><div><a class="footer-title" href="index.html">Policies or Prejudices?</a><p>University of Zurich · Empirical Methods · Fall 2026</p><p class="footer-note">Student replication project · Data: ALLBUS 2016 (GESIS, ZA5252). All numbers come from our replication report and R replication package.</p></div><div class="footer-links"><a href="https://doi.org/10.1093/jeea/jvae013" target="_blank" rel="noopener noreferrer">Original paper ↗</a><a href="https://github.com/tiny-dora/ps3-replication" target="_blank" rel="noopener noreferrer">Replication code ↗</a><a href="index.html">Back to start ↑</a></div></div></footer>
 </body>
 </html>

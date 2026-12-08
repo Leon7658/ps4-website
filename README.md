@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/35862833/README.md)
 # Policies or Prejudices? An interactive replication
 
 Problem Set 4, Empirical Methods, University of Zurich, HS 2026.
@@ -11,22 +10,26 @@ The replication itself (R code, tables, figures) is in the Problem Set 3 reposit
 
 ## What the website shows
 
-| Section | Content | Interactive element |
+The site has a start page and six short pages that guide the reader step by step (stepper at the top, back/next links at the bottom). All content follows our PS3 replication report.
+
+| Page | Content | Interactive element |
 |---|---|---|
-| Overview | Research question, main findings, our contribution | – |
-| 01 Data | ALLBUS 2016 sample, key survey questions, Figure 7, Table 6 | – |
-| 02 Methods | Instrumental-variable design (born 1930–45 → antisemitic views → views on Israel), equations, assumptions | Expandable methodology panel |
-| 03 Results | OLS (Table 7) and IV (Table 10), both outcomes, all specifications, compared with the paper | OLS/IV toggle, outcome and specification menus, clickable coefficient plot |
-| 04 Extension | Weak-instrument-robust inference (tF, Anderson–Rubin) and sensitivity to a direct effect of the instrument (Conley, Hansen and Rossi 2012) | Column selector, δ slider with presets |
-| 05 Quiz | Three exam-style questions with solutions | Multiple choice with feedback |
+| `index.html` Home | Paper summary box (question, authors' finding, our finding), our short answer, four key numbers, tour of the six steps | – |
+| `question.html` 1 The question | The question with our short answer, why it is hard to answer, ALLBUS 2016 data, Figure 7, Table 6 | Expandable sample details |
+| `method.html` 2 The method | The instrument ("natural experiment") in three steps, the key assumption, glossary, equations | Expandable methodology panel |
+| `results.html` 3 The results | Key takeaways, OLS (Table 7) and IV (Table 10), both outcomes, all specifications, compared with the paper | OLS/IV toggle, outcome and specification menus, clickable coefficient plot, results table |
+| `check.html` 4 Our check | Critical evaluation (threats to internal validity), weak-instrument-robust inference (tF, Anderson–Rubin), sensitivity to the exclusion restriction, strengths and limits | Column selector, expandable table, δ slider with presets |
+| `verdict.html` 5 The verdict | The paper's claims checked one by one, our conclusion compared to the paper, ideal empirical strategy | – |
+| `quiz.html` 6 Quiz | Three exam-style questions with solutions | Multiple choice with feedback |
 
 ## Repository structure
 
 ```
-index.html      page content and structure
-css/style.css   design (colours and fonts in the :root block at the top)
-js/main.js      data and all interactive elements (charts, slider, quiz)
-README.md       this file
+index.html            start page
+question.html ...     the six step pages (question, method, results, check, verdict, quiz)
+css/style.css         design (colours and fonts in the :root block at the top)
+js/main.js            data and all interactive elements (charts, slider, quiz)
+README.md             this file
 ```
 
 The site is plain HTML, CSS and JavaScript. It needs no build step, no framework and no external libraries.
@@ -49,7 +52,7 @@ The ALLBUS 2016 microdata (GESIS, ZA5252) are not included in either repository,
 
 ## How to view it locally
 
-Download or clone the repository and open `index.html` in a browser. No server is needed.
+Download or clone the repository and open `index.html` in a browser. No server is needed; the links between the pages work offline.
 
 ## Deployment
 
