@@ -3,32 +3,33 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="An interactive replication project in empirical methods at the University of Zurich.">
+  <meta name="description" content="An interactive replication of Binstok, Gould and Kaplan (2024), 'Policies or Prejudices?', with ALLBUS 2016 survey data. Empirical Methods, University of Zurich.">
   <title>Policies or Prejudices? | Empirical Methods</title>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
 </head>
-<body>
+<body data-page="home">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="nav-inner wrap">
-      <a class="brand" href="#top" aria-label="Policies or Prejudices? Home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Policies or Prejudices?<small>AN INTERACTIVE REPLICATION</small></span></a>
+      <a class="brand" href="index.html" aria-label="Policies or Prejudices? Home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Policies or Prejudices?<small>AN INTERACTIVE REPLICATION</small></span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">Menu <span aria-hidden="true">☰</span></button>
       <nav class="navigation" id="navigation" aria-label="Main navigation">
-        <a href="#overview">Overview</a><a href="#methods">Methods</a><a href="#results">Results</a><a href="#extension">Extension</a><a href="#quiz">Quiz</a>
+        <a href="index.html" data-page="home">Home</a><a href="question.html" data-page="question">Question</a><a href="method.html" data-page="method">Method</a><a href="results.html" data-page="results">Results</a><a href="check.html" data-page="check">Our check</a><a href="verdict.html" data-page="verdict">Verdict</a><a href="quiz.html" data-page="quiz">Quiz</a>
         <a class="nav-external" href="https://github.com/tiny-dora/ps3-replication" target="_blank" rel="noopener noreferrer">Code <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
+
   <main id="main">
     <section class="hero" id="top">
       <div class="wrap hero-inner">
         <div class="hero-copy">
           <p class="eyebrow hero-kicker"><span></span> UNIVERSITY OF ZURICH <span class="dot">·</span> EMPIRICAL METHODS 2026</p>
           <h1>Policies or<br><em>Prejudices?</em></h1>
-          <p class="hero-subtitle">An interactive exploration of prejudice, political attitudes and causal inference.</p>
-          <p class="hero-reference">Replicating Binstok, Gould &amp; Kaplan (2024)</p>
-          <div class="hero-actions"><a class="button button-primary" href="#overview">Explore the research <span aria-hidden="true">↓</span></a><a class="button button-outline" href="https://doi.org/10.1093/jeea/jvae013" target="_blank" rel="noopener noreferrer">Original paper <span aria-hidden="true">↗</span></a></div>
+          <p class="hero-subtitle">When people criticise Israel, is it only about what Israel does, or also about how they feel about Jews? We replicated a published study on German survey data and checked how convincing its answer is.</p>
+          <p class="hero-reference">Replicating Binstok, Gould &amp; Kaplan (2024), <i>Journal of the European Economic Association</i></p>
+          <div class="hero-actions"><a class="button button-primary" href="question.html">Start the tour <span aria-hidden="true">→</span></a><a class="button button-outline" href="https://doi.org/10.1093/jeea/jvae013" target="_blank" rel="noopener noreferrer">Original paper <span aria-hidden="true">↗</span></a></div>
         </div>
         <div class="hero-visual" aria-hidden="true">
           <svg viewBox="0 0 420 320" fill="none">
@@ -46,36 +47,37 @@
         </div>
       </div>
     </section>
+
     <section class="overview section wrap" id="overview">
-      <div class="section-heading"><p class="eyebrow section-label">START HERE / OVERVIEW</p><h2>The research at a glance</h2><p>A short, accessible summary of the paper and our replication.</p></div>
+      <div class="section-heading"><p class="eyebrow section-label">PAPER SUMMARY</p><h2>The study in two minutes</h2><p>What the authors asked, what they found, and what we found when we checked their work.</p></div>
       <div class="summary-grid">
-        <article class="summary-card"><span class="card-number">01 / QUESTION</span><h3>Research question</h3><p class="placeholder-text">Introduce the central question in a few sentences.</p></article>
-        <article class="summary-card"><span class="card-number">02 / EVIDENCE</span><h3>Main findings</h3><p class="placeholder-text">Summarize the most important results of the original paper.</p></article>
-        <article class="summary-card contribution"><span class="card-number">03 / REPLICATION</span><h3>Our contribution</h3><p class="placeholder-text">Explain what our replication and extension add to the evidence.</p></article>
+        <article class="summary-card"><span class="card-number">01 / THE QUESTION</span><h3>Is some criticism of Israel driven by prejudice against Jews?</h3><p>People with negative views of Jews also tend to be more critical of Israel. The authors ask whether antisemitism actually <em>causes</em> part of that criticism, or whether both just come from the same source.</p></article>
+        <article class="summary-card"><span class="card-number">02 / WHAT THE AUTHORS FIND</span><h3>Yes, and more than surveys suggest</h3><p>Germans who went to school under Nazi propaganda are more antisemitic <em>and</em> more critical of Israel than those born just after the war. The authors conclude: antisemitism drives criticism of Israel, and more strongly than surveys show. A second analysis with UK Twitter data points the same way.</p></article>
+        <article class="summary-card contribution"><span class="card-number">03 / WHAT WE FIND</span><h3>The link is real, but the causal effect is uncertain</h3><p>Every number matches the paper, and the link is solid. But the generation comparison behind the causal claim is weak: a small alternative explanation is enough to make the effect disappear.</p></article>
       </div>
+
+      <div class="key-stats">
+        <div class="key-stat"><small class="stat-tag">OLS ESTIMATE</small><strong>0.14</strong><span><b>The simple link.</b> Among otherwise similar people, agreeing one point more that "Jews have too much influence" goes with 0.14 points more agreement that Israel is unjust to Palestinians.</span></div>
+        <div class="key-stat"><small class="stat-tag">IV ESTIMATE</small><strong>0.85</strong><span><b>The paper's causal estimate.</b> Using the Nazi-era generation as a natural experiment, the same one-point step causes 0.85 points more criticism of Israel: about six times the simple link.</span></div>
+        <div class="key-stat warn"><small class="stat-tag">FIRST-STAGE F</small><strong>10.5</strong><span><b>How strong the natural experiment is.</b> This test value (first-stage F) shows how clearly the Nazi-era generation differs in antisemitism. Around 10 or below counts as weak. The paper does not report it.</span></div>
+        <div class="key-stat warn"><small class="stat-tag">SENSITIVITY THRESHOLD δ</small><strong>0.13</strong><span><b>How fragile the result is.</b> If being born 1930–45 also shifted views on Israel directly, by just 0.13 points, the causal effect would no longer be statistically significant (robust test).</span></div>
+      </div>
+      <p class="key-note">Answers are on a 1–7 scale (1 = disagree, 7 = agree). All numbers from our replication report (Tables 1 and 2, Figure 2); details in <a href="results.html">step 3</a> and <a href="check.html">step 4</a>.</p>
     </section>
-    <section class="section wrap chapter" id="background">
-      <div class="chapter-number">01<span></span></div><div class="chapter-content"><div class="section-heading"><p class="eyebrow section-label">BACKGROUND &amp; DATA</p><h2>What are we trying to understand?</h2><p>Introduce the research question, survey data and key variables.</p></div><div class="placeholder-panel"><span class="placeholder-icon" aria-hidden="true">≡</span><div><strong>Background and data</strong><p>Space for the research context and descriptive statistics.</p></div><span class="component-label">CONTENT PLACEHOLDER</span></div></div>
-    </section>
-    <section class="section wrap chapter" id="methods">
-      <div class="chapter-number">02<span></span></div><div class="chapter-content"><div class="section-heading"><p class="eyebrow section-label">METHODOLOGY</p><h2>From correlation to causation</h2><p>Explain the identification strategy and its underlying assumptions.</p></div>
-      <div class="panel"><div class="panel-heading"><h3>Understanding the research design</h3><span class="component-label">CONCEPTUAL LAYOUT</span></div><div class="diagram"><div><small>Z</small><strong>Instrument</strong></div><span class="diagram-arrow" aria-hidden="true">→</span><div><small>X</small><strong>Explanatory variable</strong></div><span class="diagram-arrow" aria-hidden="true">→</span><div><small>Y</small><strong>Outcome</strong></div></div><p class="panel-note">Placeholder for the proposed identification strategy and its limitations.</p></div>
-      <details><summary>Explore the econometric methodology</summary><p class="placeholder-text">The formal model, equations and assumptions will be added here.</p></details></div>
-    </section>
-    <section class="section wrap chapter" id="results">
-      <div class="chapter-number">03<span></span></div><div class="chapter-content"><div class="section-heading"><p class="eyebrow section-label">EMPIRICAL RESULTS</p><h2>What does the evidence show?</h2><p>Explore the findings across different econometric specifications.</p></div>
-      <div class="panel"><div class="panel-heading"><h3>Explore the regression results</h3><span class="component-label">INTERFACE PREVIEW</span></div>
-      <div class="filters"><div><span class="field-label" id="model-label">Estimation method</span><div class="segmented" role="group" aria-labelledby="model-label"><button type="button" data-model="OLS" aria-pressed="true">OLS</button><button type="button" data-model="IV" aria-pressed="false">IV</button></div></div><label class="select-field">Outcome<select id="outcome"><option value="primary">Main outcome</option><option value="secondary">Alternative outcome</option></select></label></div>
-      <div class="chart-placeholder"><svg viewBox="0 0 560 190" aria-hidden="true"><g stroke="currentColor" opacity=".18"><path d="M60 30V158H530"/><path d="M60 62H530M60 94H530M60 126H530" stroke-dasharray="4 5"/><path d="M155 30V158M250 30V158M345 30V158M440 30V158" stroke-dasharray="4 5"/></g></svg><div><span class="chart-symbol" aria-hidden="true">▥</span><strong id="chart-title">OLS · Main outcome</strong><p>Interactive coefficient plot will appear here.</p></div></div>
-      <div class="table-scroll"><table><caption class="sr-only">Regression table placeholder</caption><thead><tr><th scope="col">Statistic</th><th scope="col" id="table-model">OLS</th></tr></thead><tbody><tr><th scope="row">Coefficient</th><td>—</td></tr><tr><th scope="row">Standard error</th><td>—</td></tr><tr><th scope="row">95% confidence interval</th><td>—</td></tr><tr id="first-stage" hidden><th scope="row">First-stage F-statistic</th><td>—</td></tr><tr><th scope="row">Observations</th><td>—</td></tr></tbody></table></div><p class="panel-note" id="result-status" aria-live="polite">OLS · Main outcome selected. Regression data have not been added yet.</p></div></div>
-    </section>
-    <section class="section wrap chapter" id="extension">
-      <div class="chapter-number">04<span></span></div><div class="chapter-content"><div class="section-heading"><p class="eyebrow section-label">EXTENSION &amp; ROBUSTNESS</p><h2>How robust are the findings?</h2><p>Explore how changing an assumption could affect the conclusions.</p></div><div class="panel"><div class="panel-heading"><h3>Sensitivity analysis</h3><span class="component-label">INTERFACE PREVIEW</span></div><div class="slider-heading"><label for="delta">Assumed direct effect (δ)</label><output id="delta-value" for="delta">0.00</output></div><input id="delta" type="range" min="-0.3" max="0.4" step="0.01" value="0"><div class="range-labels"><span>−0.30</span><span>+0.40</span></div><button class="text-button" id="reset-delta" type="button">↺ Reset assumption</button><div class="placeholder-panel compact"><div><strong>Sensitivity chart</strong><p>Placeholder for the estimate and its uncertainty. The slider changes the assumption only; no estimate is calculated yet.</p></div></div></div></div>
-    </section>
-    <section class="section wrap chapter" id="quiz">
-      <div class="chapter-number">05<span></span></div><div class="chapter-content"><div class="section-heading"><p class="eyebrow section-label">KNOWLEDGE CHECK</p><h2>Test your understanding</h2><p>Three exam-style questions, progressing from interpretation to identification.</p></div><div class="quiz-list"><details><summary><span class="question-no">01</span><span>Question 1 <small>Foundations</small></span></summary><p class="placeholder-text">Question and solution will be added here.</p></details><details><summary><span class="question-no">02</span><span>Question 2 <small>Application</small></span></summary><p class="placeholder-text">Question and solution will be added here.</p></details><details><summary><span class="question-no">03</span><span>Question 3 <small>Critical evaluation</small></span></summary><p class="placeholder-text">Question and solution will be added here.</p></details></div></div>
+
+    <section class="section wrap tour" id="tour">
+      <div class="section-heading"><p class="eyebrow section-label">TAKE THE TOUR</p><h2>Six short steps through the study</h2><p>Each page answers one question. Start with the first, or jump to what interests you.</p></div>
+      <ol class="tour-grid">
+          <li><a href="question.html"><span>1</span><strong>The question</strong><small>What is being asked, and why is it hard to answer?</small></a></li>
+          <li><a href="method.html"><span>2</span><strong>The method</strong><small>How the authors try to separate cause from coincidence.</small></a></li>
+          <li><a href="results.html"><span>3</span><strong>The results</strong><small>Explore the regression results yourself.</small></a></li>
+          <li><a href="check.html"><span>4</span><strong>Our check</strong><small>Where the method can go wrong, and our own tests.</small></a></li>
+          <li><a href="verdict.html"><span>5</span><strong>The verdict</strong><small>The paper's claims checked one by one.</small></a></li>
+          <li><a href="quiz.html"><span>6</span><strong>Quiz</strong><small>Three exam-style questions.</small></a></li>
+      </ol>
     </section>
   </main>
-  <footer class="footer"><div class="wrap footer-inner"><div><a class="footer-title" href="#top">Policies or Prejudices?</a><p>University of Zurich · Empirical Methods · Fall 2026</p><p class="footer-note">Student replication project · Interface prototype</p></div><div class="footer-links"><a href="https://doi.org/10.1093/jeea/jvae013" target="_blank" rel="noopener noreferrer">Original paper ↗</a><a href="https://github.com/tiny-dora/ps3-replication" target="_blank" rel="noopener noreferrer">Replication code ↗</a><a href="#top">Back to top ↑</a></div></div></footer>
+
+  <footer class="footer"><div class="wrap footer-inner"><div><a class="footer-title" href="index.html">Policies or Prejudices?</a><p>University of Zurich · Empirical Methods · Fall 2026</p><p class="footer-note">Student replication project · Data: ALLBUS 2016 (GESIS, ZA5252). All numbers come from our replication report and R replication package.</p></div><div class="footer-links"><a href="https://doi.org/10.1093/jeea/jvae013" target="_blank" rel="noopener noreferrer">Original paper ↗</a><a href="https://github.com/tiny-dora/ps3-replication" target="_blank" rel="noopener noreferrer">Replication code ↗</a><a href="index.html">Back to start ↑</a></div></div></footer>
 </body>
 </html>

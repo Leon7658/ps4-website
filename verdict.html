@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An interactive replication of Binstok, Gould and Kaplan (2024), Policies or Prejudices?">
+  <title>The verdict | Policies or Prejudices?</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body data-page="verdict">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="nav-inner wrap">
+      <a class="brand" href="index.html" aria-label="Policies or Prejudices? Home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Policies or Prejudices?<small>AN INTERACTIVE REPLICATION</small></span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">Menu <span aria-hidden="true">☰</span></button>
+      <nav class="navigation" id="navigation" aria-label="Main navigation">
+        <a href="index.html" data-page="home">Home</a><a href="question.html" data-page="question">Question</a><a href="method.html" data-page="method">Method</a><a href="results.html" data-page="results">Results</a><a href="check.html" data-page="check">Our check</a><a href="verdict.html" data-page="verdict">Verdict</a><a href="quiz.html" data-page="quiz">Quiz</a>
+        <a class="nav-external" href="https://github.com/tiny-dora/ps3-replication" target="_blank" rel="noopener noreferrer">Code <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page-band"><div class="wrap">
+      <p class="page-crumb"><a href="index.html">Home</a> <span aria-hidden="true">/</span> Step 5 of 6</p>
+      <ol class="stepper" aria-label="Your path through the study"><li class="done"><a href="question.html"><span>1</span>The question</a></li><li class="done"><a href="method.html"><span>2</span>The method</a></li><li class="done"><a href="results.html"><span>3</span>The results</a></li><li class="done"><a href="check.html"><span>4</span>Our check</a></li><li class="current"><a href="verdict.html" aria-current="step"><span>5</span>The verdict</a></li><li class=""><a href="quiz.html"><span>6</span>Quiz</a></li></ol>
+    </div></div>
+    <section class="section wrap chapter" id="verdict">
+      <aside class="chapter-side"><div class="chapter-number">05<span></span></div><nav class="toc" aria-label="On this page"></nav></aside>
+      <div class="chapter-content">
+        <div class="section-heading"><p class="eyebrow section-label">OUR VERDICT</p><h2>So: policies or prejudices?</h2><p>The paper and our replication agree on the facts. We disagree on how much these facts prove.</p></div>
+
+        <div class="panel">
+          <div class="panel-heading"><h3 data-toc="Claims checked">The paper's claims, checked one by one</h3><span class="component-label">PAPER VS. OUR REPLICATION</span></div>
+          <div class="table-scroll">
+            <table class="compare-table">
+              <caption class="sr-only">Claims of the paper compared with what our replication and extension find</caption>
+              <thead><tr><th scope="col">The paper says</th><th scope="col">What we find</th><th scope="col">Verdict</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">People with more antisemitic views are more critical of Israel.</th><td data-l="What we find">Reproduced exactly. The link stays almost the same however many characteristics we hold fixed (0.12 to 0.16).</td><td data-l="Verdict"><span class="badge badge-ok">CONFIRMED</span></td></tr>
+                <tr><th scope="row">Antisemitism <em>causes</em> criticism of Israel, and the effect is large (0.85, five to six times the simple link).</th><td data-l="What we find">We get exactly 0.85. But the generation difference behind it is weak (F = 10.5, not reported in the paper). With methods that account for this, the plausible range runs from about 0.3 to 2.2, or even includes zero.</td><td data-l="Verdict"><span class="badge badge-warn">DIRECTION PLAUSIBLE, SIZE UNCERTAIN</span></td></tr>
+                <tr><th scope="row">Being born 1930–45 affects views on Israel only through antisemitism.</th><td data-l="What we find">Cannot be tested. In a survey from 2016, this generation is also simply older (71–86), more right-wing and more negative about foreigners and Islam. A direct effect of only 0.11 to 0.13 points (standard vs. robust interval) is enough to make the result insignificant.</td><td data-l="Verdict"><span class="badge badge-warn">FRAGILE</span></td></tr>
+                <tr><th scope="row">The simple link is too small because people hide their antisemitism.</th><td data-l="What we find">Possible, but not enough on its own: over 80% of the antisemitism answers would have to be noise. Part of the gap may also be that the effect is stronger in the oldest generation.</td><td data-l="Verdict"><span class="badge badge-warn">NOT SHOWN</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="panel-note">Who the result applies to: the causal estimate describes Germans born 1930–45, whose antisemitism was shaped by Nazi-era schooling. It does not necessarily carry over to younger Germans.</p>
+        </div>
+
+        <div data-toc="Conclusion" class="conclusion-pair">
+          <div class="answer-box light">
+            <p class="answer-label">THE PAPER CONCLUDES</p>
+            <p class="answer-text">Prejudice against Jews drives a large part of the criticism of Israel, and surveys hide how strong this is.</p>
+          </div>
+          <div class="answer-box">
+            <p class="answer-label">WE CONCLUDE</p>
+            <p class="answer-text">The link is real and robust, and a causal role of prejudice is plausible. But the evidence is suggestive, not conclusive: the size of the effect rests on a weak generation comparison and on an assumption that small, realistic alternative explanations can break.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading"><h3 data-toc="Ideal study">What would settle the question?</h3><span class="component-label">IDEAL STUDY</span></div>
+          <p class="prose">Ideally, one would randomly assign a prejudice-reduction programme across schools that never mentions Israel and targets antisemitism as specifically as possible. A second, independent measure of antisemitism (another interviewer or survey) would help against people hiding their views. Without such an experiment, we would compare generations across German regions with different exposure to Nazi indoctrination. This difference-in-differences design would separate indoctrination from simply being older.</p>
+        </div>
+        <a class="back-link" href="check.html">← Back: Our check</a>
+        <a class="next-link" href="quiz.html"><span>Next</span>Test what you have learned →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="wrap footer-inner"><div><a class="footer-title" href="index.html">Policies or Prejudices?</a><p>University of Zurich · Empirical Methods · Fall 2026</p><p class="footer-note">Student replication project · Data: ALLBUS 2016 (GESIS, ZA5252). All numbers come from our replication report and R replication package.</p></div><div class="footer-links"><a href="https://doi.org/10.1093/jeea/jvae013" target="_blank" rel="noopener noreferrer">Original paper ↗</a><a href="https://github.com/tiny-dora/ps3-replication" target="_blank" rel="noopener noreferrer">Replication code ↗</a><a href="index.html">Back to start ↑</a></div></div></footer>
+</body>
+</html>
